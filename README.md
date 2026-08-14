@@ -1,31 +1,53 @@
 # Drum Kit
-> Drum Kit - Press Keys on your Keyboard or just click on them to play
 
-## Overview
-This project, **drum-kit**, was developed to solve specific challenges or explore new technologies. It serves as a demonstration of coding practices and problem-solving skills.
+A simple, interactive drum kit web application. Press keys on your keyboard or click the drum pads to play sounds.
 
-## Highlights / Key Features
-- **Core Functionality**: Delivers on the primary objective defined in the project description.
-- **Clean Implementation**: Codebase structured for readability and maintenance.
+**Live Demo:** [https://krrish41.github.io/drum-kit/](https://krrish41.github.io/drum-kit/)
 
-## Getting Started / Installation
+## Features
+
+- **Keyboard Support**: Press specific keys (A, S, D, F, G, H, J, K, L) to trigger drum sounds
+- **Mouse/Touch Support**: Click or tap the drum pads directly to play
+- **Visual Feedback**: Drum pads animate when activated
+- **Multiple Sounds**: Includes kick, snare, hi-hat, crash, and tom sounds
+
+## How It Works
+
+The application maps keyboard keys to specific drum sounds:
+- A — Kick
+- S — Snare
+- D — Hi-hat closed
+- F — Hi-hat open
+- G — Crash
+- H — Tom 1
+- J — Tom 2
+- K — Tom 3
+- L — Ride
+
+Clicking a drum pad with the mouse or tapping on touch devices produces the same effect.
+
+## Technologies Used
+
+- **HTML5** — Structure and audio elements
+- **CSS3** — Styling, animations, and responsive layout
+- **Vanilla JavaScript** — Event handling, audio playback, and DOM manipulation
+
+## Getting Started
+
 1. Clone the repository:
-   \\ash
+   ```bash
    git clone https://github.com/Krrish41/drum-kit.git
    cd drum-kit
-   \2. Follow standard setup instructions for a JavaScript project.
+   ```
 
-## Usage
-Explore the source code to understand the internal workings and run the project locally.
+2. Open `index.html` in any modern web browser
 
-## Built With
-- **JavaScript** - Primary language used.
+No build tools or dependencies required — it's a static site.
 
-## Contributing
-Contributions are always welcome! Feel free to open an issue or submit a PR.
+## Credits
 
-## License & Credits
-Open source. Check the repository for the exact LICENSE file if available.
+This is my version of a drum kit, built following along with Angela Yu's course. Thanks to Angela Yu for the guidance in creating this project.
 
-## Support & Contact
-Contact the maintainer at krrish4173@gmail.com.
+## License
+
+This project is open source and available under the MIT License.
