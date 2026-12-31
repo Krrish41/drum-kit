@@ -1,29 +1,33 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Drum Kit</title>
+  <meta name="description" content="Play seven drums with the keys W A S D J K L, or click them.">
+  <link rel="icon" href="./images/snare.png">
   <link rel="stylesheet" href="styles.css">
-  <link href="https://fonts.googleapis.com/css?family=Arvo" rel="stylesheet">
+  <!-- print first, so that a slow font server doesn't hold up the page -->
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Arvo&display=swap">
 </head>
 
 <body>
 
   <h1 id="title">Drum 🥁 Kit</h1>
   <div class="set">
-    <button class="w drum">w</button>
-    <button class="a drum">a</button>
-    <button class="s drum">s</button>
-    <button class="d drum">d</button>
-    <button class="j drum">j</button>
-    <button class="k drum">k</button>
-    <button class="l drum">l</button>
+    <button class="w drum" type="button" aria-label="Tom 1, key W">w</button>
+    <button class="a drum" type="button" aria-label="Tom 2, key A">a</button>
+    <button class="s drum" type="button" aria-label="Tom 3, key S">s</button>
+    <button class="d drum" type="button" aria-label="Tom 4, key D">d</button>
+    <button class="j drum" type="button" aria-label="Snare, key J">j</button>
+    <button class="k drum" type="button" aria-label="Crash, key K">k</button>
+    <button class="l drum" type="button" aria-label="Kick bass, key L">l</button>
   </div>
 
 
   <footer>
-    &copy Krrish 22 May 2025
+    Drum Kit, <a href="https://github.com/Krrish41/drum-kit">code on GitHub</a>
   </footer>
   <script src="index.js" charset="UTF-8"></script>
 </body>
