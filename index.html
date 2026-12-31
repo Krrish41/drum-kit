@@ -5,31 +5,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Drum Kit</title>
-  <meta name="description" content="Play seven drums with the keys W A S D J K L, or click them.">
-  <link rel="icon" href="./images/snare.png">
-  <link rel="stylesheet" href="styles.css">
-  <!-- print first, so that a slow font server doesn't hold up the page -->
-  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Arvo&display=swap">
+  <meta name="description" content="Seven drums with powder on their skins. Play them with W A S D J K L, the mouse or your fingers.">
+  <meta name="theme-color" content="#ffb31f">
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="preload" href="assets/fonts/bowlby-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="src/styles.css">
+  <script type="module" src="src/main.js"></script>
 </head>
 
 <body>
-
-  <h1 id="title">Drum 🥁 Kit</h1>
-  <div class="set">
-    <button class="w drum" type="button" aria-label="Tom 1, key W">w</button>
-    <button class="a drum" type="button" aria-label="Tom 2, key A">a</button>
-    <button class="s drum" type="button" aria-label="Tom 3, key S">s</button>
-    <button class="d drum" type="button" aria-label="Tom 4, key D">d</button>
-    <button class="j drum" type="button" aria-label="Snare, key J">j</button>
-    <button class="k drum" type="button" aria-label="Crash, key K">k</button>
-    <button class="l drum" type="button" aria-label="Kick bass, key L">l</button>
-  </div>
-
-
+  <main>
+    <h1 class="unseen">Drum Kit</h1>
+    <canvas id="picture" aria-hidden="true"></canvas>
+    <div class="kit">
+      <button class="drum" type="button" data-key="w" style="--powder: #e4126b; --size: 0.97" aria-label="Tom 1, key W"><b aria-hidden="true">D</b><kbd aria-hidden="true">W</kbd></button>
+      <button class="drum" type="button" data-key="a" style="--powder: #1c46e0; --size: 1.02" aria-label="Tom 2, key A"><b aria-hidden="true">R</b><kbd aria-hidden="true">A</kbd></button>
+      <button class="drum" type="button" data-key="s" style="--powder: #00915a; --size: 0.95" aria-label="Tom 3, key S"><b aria-hidden="true">U</b><kbd aria-hidden="true">S</kbd></button>
+      <button class="drum" type="button" data-key="d" style="--powder: #f03c14; --size: 1.03" aria-label="Tom 4, key D"><b aria-hidden="true">M</b><kbd aria-hidden="true">D</kbd></button>
+      <button class="drum" type="button" data-key="j" style="--powder: #7426d9; --size: 0.94" aria-label="Snare, key J"><b aria-hidden="true">K</b><kbd aria-hidden="true">J</kbd></button>
+      <button class="drum cymbal" type="button" data-key="k" style="--powder: #04647c; --size: 1.03" aria-label="Crash, key K"><b aria-hidden="true">I</b><kbd aria-hidden="true">K</kbd></button>
+      <button class="drum" type="button" data-key="l" style="--powder: #1d1220; --size: 1.08" aria-label="Kick bass, key L"><b aria-hidden="true">T</b><kbd aria-hidden="true">L</kbd></button>
+    </div>
+  </main>
   <footer>
-    Drum Kit, <a href="https://github.com/Krrish41/drum-kit">code on GitHub</a>
+    <button id="beat" type="button" aria-pressed="false">Play a beat</button>
+    <button id="clean" type="button">Clean up</button>
+    <p class="hint">Hit the drums. What flies off stays where it lands.</p>
+    <p>Drum Kit, <a href="https://github.com/Krrish41/drum-kit">code on GitHub</a></p>
   </footer>
-  <script src="index.js" charset="UTF-8"></script>
 </body>
 
 </html>

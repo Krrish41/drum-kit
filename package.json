@@ -1,0 +1,11 @@
+{
+  "name": "drum-kit",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Seven drums with powder on their skins",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
