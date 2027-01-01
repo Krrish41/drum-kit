@@ -77,6 +77,7 @@ function createScene() {
   const hits = new Float32Array(buttons.length * HITS_EACH * 4);
   let recent = [];
   let drums = [];
+  let line = 0;
   let shape = "";
   let wipes = 0;
   let before = 0;
@@ -84,10 +85,12 @@ function createScene() {
   let grainSize = 2;
 
   function measure() {
-    const area = main.getBoundingClientRect();
-    const now = `${area.width} ${area.height}`;
+    const area = document.body.getBoundingClientRect();
+    const end = main.getBoundingClientRect().bottom - area.top;
+    const now = `${area.width} ${area.height} ${end}`;
     if (now === shape) return;
     shape = now;
+    line = end;
     drums = buttons.map((button) => {
       const box = button.getBoundingClientRect();
       return { x: box.left - area.left + box.width / 2, y: box.top - area.top + box.height / 2, r: box.width / 2 };
@@ -110,7 +113,7 @@ function createScene() {
     });
     return {
       drums: drums.flatMap(({ x, y, r }, i) => [x, y, r, buttons[i].classList.contains("cymbal") ? 1 : 0]),
-      hits, grains: powder.grains, dust: powder.dust, clouds, grainSize,
+      line, hits, grains: powder.grains, dust: powder.dust, clouds, grainSize,
     };
   }
 
@@ -183,10 +186,12 @@ function createScene() {
   if (picture.isTooSlow(view(0))) throw new Error("this computer draws it too slowly");
   main.classList.add("drawn");
   if (!reducedMotion.matches) powder.pour();
-  new ResizeObserver(() => {
+  const sizes = new ResizeObserver(() => {
     measure();
     wake();
-  }).observe(main);
+  });
+  sizes.observe(main);
+  sizes.observe(document.body);
   canvas.addEventListener("webglcontextlost", () => {
     main.classList.remove("drawn");
     canvas.remove();

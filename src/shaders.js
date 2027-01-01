@@ -14,6 +14,7 @@ void main() {
 export const KIT = `${HEAD}
 uniform vec2 uSize;
 uniform float uRatio;
+uniform float uLine;      // where the last line of the page begins
 uniform vec4 uDrums[7];   // x, y, radius, 1 for the cymbal
 uniform vec4 uColors[7];
 uniform vec4 uHits[21];   // three for each drum: x and y from -1 to 1, age, force
@@ -106,6 +107,8 @@ void main() {
   vec2 at = vec2(gl_FragCoord.x, uSize.y * uRatio - gl_FragCoord.y) / uRatio;
   vec4 stain = texture(uStains, vec2(at.x / uSize.x, 1.0 - at.y / uSize.y));
   stain.rgb = stain.a > 0.0 ? stain.rgb / stain.a : vec3(0);
+  // Under the last line the powder is thin, so that one can read it.
+  stain.a *= mix(1.0, 0.15, smoothstep(uLine - 24.0, uLine + 4.0, at.y));
 
   // The floor: painted boards would be louder than the drums, so it only has light and a little grain.
   vec2 middle = at / uSize - vec2(0.36, 0.3);

@@ -23,6 +23,7 @@
 * { box-sizing: border-box; }
 
 body {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-height: 100svh;
@@ -33,13 +34,12 @@ body {
 }
 
 main {
-  position: relative;
   display: grid;
   flex: 1;
   place-items: center;
-  overflow: hidden;
 }
 
+/* The floor goes on under the last line. */
 canvas {
   position: absolute;
   inset: 0;
@@ -130,35 +130,32 @@ footer {
   align-items: center;
   min-height: var(--bar);
   padding: 0.75rem clamp(1rem, 2.5vw, 2.5rem);
-  background: var(--ink);
-  color: #f3e9dc;
 }
 
-footer p { margin: 0; }
-footer p:last-child { margin-left: auto; }
-.hint { margin-left: 0.75rem; }
+.hint { margin: 0 0 0 0.75rem; }
 
 footer button {
   min-height: 2.75rem;
   padding: 0 1.25rem;
-  border: 2px solid var(--floor);
+  border: 2px solid var(--ink);
   border-radius: 99px;
   background: none;
-  color: var(--floor);
+  color: var(--ink);
   font: 700 1.0625rem/1 "Gabarito", system-ui, sans-serif;
   cursor: pointer;
 }
 
 #beat {
   min-width: 8.75rem;
-  background: var(--floor);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--floor);
 }
 
-footer button:hover { border-color: #fff; background: #fff; color: var(--ink); }
+footer button:nth-child(n):hover { background: #fff; color: var(--ink); }
 footer button:active { translate: 0 2px; }
-footer :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-footer a { display: inline-block; padding-block: 0.6rem; color: inherit; text-underline-offset: 0.2em; }
+footer :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+footer a { margin-left: auto; padding-block: 0.6rem; color: inherit; text-decoration: none; }
+footer a:hover { color: #141f78; }
 
 .unseen {
   position: absolute;

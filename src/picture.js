@@ -102,13 +102,13 @@ export function createPicture(canvas, colors) {
     drawPoints(write(landed, 2.3, 0.88), stains);
   }
 
-  function draw({ drums, hits, grains, dust, clouds, grainSize }) {
+  function draw({ drums, line, hits, grains, dust, clouds, grainSize }) {
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.blendFunc(gl.ONE, gl.ZERO);
     gl.bindVertexArray(empty);
     gl.bindTexture(gl.TEXTURE_2D, stains.texture);
-    kit.use({ uSize: size, uRatio: ratio, uDrums: drums, uColors: colors.flatMap((color) => [...color, 1]), uHits: hits, uStains: 0 });
+    kit.use({ uSize: size, uRatio: ratio, uLine: line, uDrums: drums, uColors: colors.flatMap((color) => [...color, 1]), uHits: hits, uStains: 0 });
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     for (const [things, scale] of [[grains, grainSize], [dust, 2.6]]) {
